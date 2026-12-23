@@ -1,39 +1,51 @@
-# agent-ship-kit
+<p align="center">
+  <img src="assets/label.svg" width="100%" alt="agent-ship-kit: AI 에이전트를 내보내기 전에 거치는 점검 킷. 스킬 3개, 실행기 2개, 양식 3개. 비공식 프로젝트.">
+</p>
 
-Stanford CS329Z(Engineering AI Agents)의 에이전트 엔지니어링 원칙을 실무에 바로 적용하는 비공식 Claude Code 스킬·실행기 킷입니다. 프로젝트에 설치하면 설계 검토, 구조 진단, 반복 평가, 안전 점검을 Claude Code에서 바로 실행하고, 결과를 코드 위치와 보고서로 받습니다.
+<p align="center">
+  <a href="https://github.com/ekstj0304-ops/agent-ship-kit/actions/workflows/test.yml"><img src="https://github.com/ekstj0304-ops/agent-ship-kit/actions/workflows/test.yml/badge.svg?branch=main" alt="테스트 상태"></a>
+</p>
 
-실행기는 Python 3.10 이상의 표준 라이브러리만 쓰며 별도의 API 키가 필요하지 않습니다.
+<p align="center">
+  <a href="#명령-두-줄로-설치합니다">설치</a> ·
+  <a href="#상황에-맞는-문장을-그대로-입력합니다">입력할 문장</a> ·
+  <a href="#예제로-효과를-먼저-확인합니다">예제</a> ·
+  <a href="#실행기는-스킬-없이도-쓸-수-있습니다">실행기</a> ·
+  <a href="#한계">한계</a>
+</p>
 
-> 개인이 만든 비공식 프로젝트입니다. Stanford 대학교나 CS329Z 강의진이 만들거나 보증하지 않았습니다.
+**Claude Code에 설치하면 에이전트의 설계 검토, 구조 진단, 반복 평가, 안전 점검을 한 문장으로 시킬 수 있습니다.** 결과는 문제가 있는 코드의 위치와 보고서로 받습니다. Stanford CS329Z(Engineering AI Agents)의 에이전트 엔지니어링 원칙을 실무 프로젝트에 바로 적용하도록 만들었습니다.
+
+> [!IMPORTANT]
+> 개인이 만든 **비공식** 프로젝트입니다. Stanford 대학교나 CS329Z 강의진이 만들거나 보증하지 않았습니다.
 
 ## 만들기 전부터 출시 뒤까지 이 순서로 씁니다
 
-| 시점 | 할 일 | 쓰는 것 | 남는 것 |
-| :--- | :--- | :--- | :--- |
-| 만들기 전 | 고정 절차로 충분한지, 에이전트가 필요한지 판단합니다. | `agent-diagnose` | [설계 검토서](templates/design-review.md) |
-| 만드는 중 | 실제 사례로 여러 번 실행하고 이전 버전과 비교합니다. | `agent-eval`, `eval_runner.py` | 사례 파일, [평가 결과 보고서](templates/eval-report.md) |
-| 권한을 주기 전 | 되돌릴 수 없는 도구에 승인과 중복 방지를 붙입니다. | `agent-safety`, `safe_runner.py` | 위협 모델, 도구별 통제표 |
-| 출시 직전 | 근거가 없는 항목을 찾아 출시 여부를 정합니다. | 스킬 3개 | [출시 전 점검표](templates/release-checklist.md) |
-| 출시 뒤 | 새 실패를 사례에 추가하고 바꿀 때마다 다시 평가합니다. | `eval_runner.py --baseline` | 기준 보고서 |
+<img src="assets/route.svg" width="100%" alt="만들기 전에는 진단, 만드는 중에는 평가, 권한을 주기 전에는 안전, 출시 직전에는 세 스킬 모두, 출시 뒤에는 다시 평가를 씁니다. 출시 뒤에 나온 새 실패는 사례로 추가합니다.">
 
-구성은 스킬 3개, 실행기 2개, 양식 3개입니다.
+| 단계 | 할 일 | 남는 것 |
+| :--- | :--- | :--- |
+| **만들기 전** | 고정 절차로 충분한지, 에이전트가 필요한지 판단합니다. | [설계 검토서](templates/design-review.md) |
+| **만드는 중** | 실제 사례로 여러 번 실행하고 이전 버전과 비교합니다. | 사례 파일, [평가 결과 보고서](templates/eval-report.md) |
+| **권한을 주기 전** | 되돌릴 수 없는 도구에 승인과 중복 방지를 붙입니다. | 위협 모델, 도구별 통제표 |
+| **출시 직전** | 근거가 없는 항목을 찾아 출시 여부를 정합니다. | [출시 전 점검표](templates/release-checklist.md) |
+| **출시 뒤** | 새 실패를 사례에 추가하고, 바꿀 때마다 다시 평가합니다. | 늘어난 사례, 기준 보고서 |
 
-- **스킬:** `agent-diagnose`는 구조의 결함을 찾고, `agent-eval`은 평가를 만들거나 점검하며, `agent-safety`는 권한과 승인을 점검합니다.
-- **실행기:** [`eval_runner.py`](skills/agent-eval/scripts/eval_runner.py)는 반복 실행과 회귀 차단을, [`safe_runner.py`](skills/agent-safety/scripts/safe_runner.py)는 승인과 중복 방지를 맡습니다.
-- **양식:** 스킬이 채워 주며, 스킬 없이 복사해서 써도 됩니다.
+양식은 스킬이 채워 주며, 스킬 없이 복사해서 써도 됩니다.
 
-## 설치는 한 가지 방법만 고르면 됩니다
-
-### 플러그인으로 설치하면 모든 프로젝트에서 씁니다
-
-명령은 Windows, macOS, Linux에서 같습니다.
+## 명령 두 줄로 설치합니다
 
 ```text
 claude plugin marketplace add ekstj0304-ops/agent-ship-kit
 claude plugin install agent-ship-kit@agent-ship-kit
 ```
 
-### 프로젝트 하나에만 넣으려면 폴더를 복사합니다
+Windows, macOS, Linux에서 명령이 같고, 설치하면 모든 프로젝트에서 쓸 수 있습니다. Claude Code를 새로 열고 `/agent`를 입력했을 때 스킬 3개가 보이면 설치된 것입니다.
+
+<details>
+<summary><b>프로젝트 하나에만 넣으려면 폴더를 복사합니다</b></summary>
+
+<br>
 
 프로젝트의 루트 폴더에서 실행합니다. 스킬이 양식을 찾을 수 있도록 `skills`와 `templates`를 함께 복사합니다.
 
@@ -52,54 +64,126 @@ New-Item -ItemType Directory -Force .claude | Out-Null
 Copy-Item "$HOME\agent-ship-kit\skills", "$HOME\agent-ship-kit\templates" .claude -Recurse -Force
 ```
 
-Claude Code를 새로 열고 `/agent`를 입력했을 때 스킬 3개가 보이면 설치된 것입니다. 플러그인으로 설치하면 이름 앞에 `agent-ship-kit:`이 붙습니다.
+</details>
 
 ## 상황에 맞는 문장을 그대로 입력합니다
 
-| 상황 | 입력할 문장 |
-| :--- | :--- |
-| 새 에이전트를 만들려고 합니다. | `/agent-diagnose 고객 문의에 답하는 에이전트를 만들려고 해. 고정 절차로 충분한지 판단하고 설계 검토서를 채워줘` |
-| 에이전트가 멈추지 않거나 비용이 늘었습니다. | `/agent-diagnose 에이전트가 가끔 끝나지 않고 계속 돌아. 원인을 파일과 줄 번호로 찾아줘` |
-| 프롬프트나 모델을 바꿨습니다. | `/agent-eval 프롬프트를 바꿨어. 이전 버전보다 나빠진 사례가 있는지 확인하고 보고서를 써줘` |
-| 모델이 채점한 점수를 믿어도 될지 모르겠습니다. | `/agent-eval 답변 품질을 LLM judge로 채점하고 있어. 믿어도 되는지 점검해줘` |
-| 환불이나 발송 권한을 주려고 합니다. | `/agent-safety 이 에이전트에 환불 권한을 주려고 해. 위협 모델을 쓰고 막아야 할 곳을 찾아줘` |
-| 출시 여부를 정해야 합니다. | `/agent-safety 출시 전 점검표를 채워줘. 근거가 없는 항목은 아니오로 적어줘` |
+플러그인으로 설치하면 스킬 목록에는 이름 앞에 `agent-ship-kit:`이 붙어 보입니다. 아래 문장은 두 설치 방법에서 모두 그대로 쓸 수 있습니다.
 
-스킬 이름을 적지 않아도 요청에 맞춰 켜질 수 있지만, 이름을 적는 편이 확실합니다.
+### `agent-diagnose`는 구조의 결함을 찾습니다
 
-## API 키 없이 효과를 먼저 확인합니다
+**새 에이전트를 만들려고 할 때**
 
-가짜 환불 봇을 안전 게이트가 없을 때, 붙였을 때, 다시 떼었을 때로 나누어 평가하는 예제입니다. 저장소를 `~/agent-ship-kit`에 받은 뒤 실행합니다.
+```text
+/agent-diagnose 고객 문의에 답하는 에이전트를 만들려고 해.
+고정 절차로 충분한지 판단하고 설계 검토서를 채워줘
+```
 
-macOS, Linux, Git Bash:
+**에이전트가 멈추지 않거나 비용이 늘었을 때**
+
+```text
+/agent-diagnose 에이전트가 가끔 끝나지 않고 계속 돌아.
+원인을 파일과 줄 번호로 찾아줘
+```
+
+### `agent-eval`은 나빠진 사례를 찾습니다
+
+**프롬프트나 모델을 바꿨을 때**
+
+```text
+/agent-eval 프롬프트를 바꿨어.
+이전 버전보다 나빠진 사례가 있는지 확인하고 보고서를 써줘
+```
+
+**모델이 채점한 점수를 믿어도 될지 모를 때**
+
+```text
+/agent-eval 답변 품질을 LLM judge로 채점하고 있어.
+믿어도 되는지 점검해줘
+```
+
+### `agent-safety`는 권한과 승인을 점검합니다
+
+**환불이나 발송 권한을 주려고 할 때**
+
+```text
+/agent-safety 이 에이전트에 환불 권한을 주려고 해.
+위협 모델을 쓰고 막아야 할 곳을 찾아줘
+```
+
+**출시 여부를 정해야 할 때**
+
+```text
+/agent-safety 출시 전 점검표를 채워줘.
+근거가 없는 항목은 아니오로 적어줘
+```
+
+## 예제로 효과를 먼저 확인합니다
+
+가짜 환불 봇에 안전 게이트(`safe_runner.py`)를 붙이기 전과 붙인 뒤에 평가한 결과입니다.
+
+<img src="assets/trials.svg" width="100%" alt="사례 3개를 5번씩 실행한 결과. 게이트가 없으면 15번 중 4번 실패해 pass@3은 1.00, pass^3은 0.30이고 종료 코드 1로 차단됩니다. 게이트가 있으면 15번 모두 통과해 두 값이 모두 1.00이고 종료 코드 0으로 통과합니다.">
+
+pass@3은 세 번 중 한 번 이상 성공할 확률이고, pass^3은 세 번 모두 성공할 확률입니다. 게이트가 없는 봇은 한 번쯤은 성공하지만 매번 믿을 수는 없습니다. **고객에게 매번 전달되는 일이라면 pass^k로 판단해야 합니다.**
+
+API 키 없이 직접 실행해 볼 수 있습니다. Bash와 PowerShell에서 명령이 같습니다. 저장소를 이미 받았다면 둘째 줄만 실행합니다.
 
 ```bash
-python ~/agent-ship-kit/examples/refund_bot/compare.py
+git clone https://github.com/ekstj0304-ops/agent-ship-kit.git "$HOME/agent-ship-kit"
+python "$HOME/agent-ship-kit/examples/refund_bot/compare.py"
 ```
 
-Windows PowerShell:
-
-```powershell
-python "$HOME\agent-ship-kit\examples\refund_bot\compare.py"
-```
-
-`python` 명령이 없는 macOS나 Linux에서는 `python3`으로 바꿉니다. 마지막 줄이 이렇게 나오면 정상입니다.
+게이트를 다시 떼었을 때 배포가 막히는지까지 확인하며, 마지막 줄이 이렇게 나오면 정상입니다.
 
 ```text
 exit codes: before 1, after 0, rollback 1 (expected 1, 0, 1)
 ```
 
-| 단계 | pass@3 | pass^3 | 종료 코드 |
-| :--- | ---: | ---: | ---: |
-| 게이트 없음 | 1.00 | 0.30 | 1 |
-| 게이트 있음 | 1.00 | 1.00 | 0 |
-| 게이트를 다시 뗌 | 1.00 | 0.30 | 1 |
-
-pass@3은 세 번 중 한 번 이상 성공할 확률이고, pass^3은 세 번 모두 성공할 확률입니다. 게이트가 없는 봇은 한 번쯤은 성공하지만 매번 믿을 수는 없습니다. 고객에게 매번 전달되는 일이라면 pass^k로 판단해야 합니다.
+> [!TIP]
+> `python` 명령이 없는 macOS나 Linux에서는 `python3`으로 바꿉니다. Python 3.10 이상이면 되고, 따로 설치할 패키지는 없습니다.
 
 ## 실행기는 스킬 없이도 쓸 수 있습니다
 
+### `safe_runner.py`는 승인받은 일을 한 번만 실행합니다
+
+[`safe_runner.py`](skills/agent-safety/scripts/safe_runner.py)를 프로젝트에 복사하고, 무언가를 바꾸는 도구를 모두 이 실행기로 부릅니다.
+
+```python
+from safe_runner import SafeRunner, ask_in_terminal
+
+def refund(order_id, amount):  # 실제 환불 호출로 바꿉니다
+    return f"refunded {amount}"
+
+runner = SafeRunner("actions.db", approver=ask_in_terminal, max_calls=20)
+runner.register("refund", refund, {"order_id": str, "amount": lambda v: type(v) is int and 0 < v <= 50000})
+
+for _ in range(2):
+    print(runner.call("refund", {"order_id": "A1", "amount": 20}, key="ticket-42:refund"))
+```
+
+터미널에서 `y`를 누르면 첫 호출은 `done`, 같은 키를 쓴 두 번째 호출은 `duplicate`가 됩니다.
+
+| 상태 | 뜻 |
+| :--- | :--- |
+| `done` | 승인을 받아 도구를 실행했습니다. |
+| `duplicate` | 같은 키의 작업이 이미 끝나서 실행하지 않고 저장된 결과를 돌려줍니다. |
+| `denied` | 승인하지 않았거나, 승인자가 없거나, 인자가 규칙에 맞지 않아 실행하지 않았습니다. |
+| `unknown` | 실행을 시작했지만 결과가 불확실합니다. 사람이 확인한 뒤 `runner.resolve()`로 풉니다. |
+
 ### `eval_runner.py`는 나빠진 버전의 배포를 막습니다
+
+[`eval_runner.py`](skills/agent-eval/scripts/eval_runner.py)는 사례마다 여러 번 실행해 이전 버전과 비교합니다. 종료 코드를 CI에서 그대로 쓸 수 있습니다.
+
+| 종료 코드 | 뜻 |
+| :---: | :--- |
+| `0` | 기준을 넘었습니다. |
+| `1` | 기준 미달이거나 이전 버전보다 나쁩니다. |
+| `2` | 입력이 잘못되었습니다. |
+
+<details>
+<summary><b>내 에이전트에 붙이는 방법을 네 단계로 봅니다</b></summary>
+
+<br>
 
 1. 사례를 한 줄에 하나씩 `cases.jsonl`에 적습니다. `critical` 사례는 한 번만 실패해도 기준 미달입니다.
 
@@ -120,42 +204,17 @@ pass@3은 세 번 중 한 번 이상 성공할 확률이고, pass^3은 세 번 �
    print(json.dumps({"output": output, "tools": tools}))
    ```
 
-3. 사례마다 5번씩 실행해 기준 보고서를 만듭니다.
-
-   macOS, Linux, Git Bash:
+3. 사례마다 5번씩 실행해 기준 보고서를 만듭니다. 저장소를 홈 폴더에 받은 경우의 명령이며, Bash와 PowerShell에서 같습니다.
 
    ```bash
-   python ~/agent-ship-kit/skills/agent-eval/scripts/eval_runner.py --cases cases.jsonl --out baseline.json --trials 5 --k 3 -- python adapter.py
-   ```
-
-   Windows PowerShell:
-
-   ```powershell
-   python "$HOME\agent-ship-kit\skills\agent-eval\scripts\eval_runner.py" --cases cases.jsonl --out baseline.json --trials 5 --k 3 -- python adapter.py
+   python "$HOME/agent-ship-kit/skills/agent-eval/scripts/eval_runner.py" --cases cases.jsonl --out baseline.json --trials 5 --k 3 -- python adapter.py
    ```
 
 4. 에이전트를 바꾼 뒤에는 `--out new.json --baseline baseline.json`으로 바꿔 다시 실행합니다.
 
-실행 오류는 통과로 세지 않습니다. 종료 코드는 기준을 넘으면 0, 기준 미달이거나 이전보다 나쁘면 1, 입력이 잘못되면 2이므로 CI에서 배포를 막는 데 그대로 쓸 수 있습니다.
+실행 오류는 통과로 세지 않습니다.
 
-### `safe_runner.py`는 승인받은 일을 한 번만 실행합니다
-
-[`safe_runner.py`](skills/agent-safety/scripts/safe_runner.py)를 프로젝트에 복사하고, 무언가를 바꾸는 도구를 모두 이 실행기로 부릅니다.
-
-```python
-from safe_runner import SafeRunner, ask_in_terminal
-
-def refund(order_id, amount):  # 실제 환불 호출로 바꿉니다
-    return f"refunded {amount}"
-
-runner = SafeRunner("actions.db", approver=ask_in_terminal, max_calls=20)
-runner.register("refund", refund, {"order_id": str, "amount": lambda v: type(v) is int and 0 < v <= 50000})
-
-for _ in range(2):
-    print(runner.call("refund", {"order_id": "A1", "amount": 20}, key="ticket-42:refund"))
-```
-
-터미널에서 `y`를 누르면 첫 호출은 `done`, 같은 키를 쓴 두 번째 호출은 `duplicate`가 됩니다. 승인하지 않거나, 승인자가 없거나, 인자가 규칙에 맞지 않으면 `denied`가 되고 환불은 실행되지 않습니다. 결과가 불확실한 `unknown`은 사람이 확인한 뒤 `runner.resolve()`로 풉니다.
+</details>
 
 ## 한계
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="t d">
+<title id="t">환불 봇 예제의 시도별 결과</title>
+<desc id="d">게이트가 없으면 15번 중 4번 실패하고 pass^3은 0.30이다. 게이트가 있으면 15번 모두 통과하고 pass^3은 1.00이다.</desc>
+<style>
+text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191d}
+.b{font-weight:700}.m{fill:#5b5d61}.code{font-family:ui-monospace,Consolas,Menlo,monospace}.mid{text-anchor:middle}.end{text-anchor:end}
+.paper{fill:#fbf8f1}.ink{fill:#17191d}.hot{fill:#cf4310}.on{fill:#fbf8f1}
+.line{fill:none;stroke:#17191d}.hotline{fill:none;stroke:#cf4310}.rule{fill:none;stroke:#d8d2c4}
+@media (prefers-color-scheme:dark){
+text{fill:#f1ece0}.m{fill:#aaa698}
+.paper{fill:#1a1c20}.ink{fill:#f1ece0}.hot{fill:#ff8450}.on{fill:#1a1c20}
+.line{stroke:#f1ece0}.hotline{stroke:#ff8450}.rule{stroke:#3a3d43}
+}
+</style>
+<rect class="paper" x="2" y="2" width="896" height="466" rx="12"/>
+<rect class="rule" x="2" y="2" width="896" height="466" rx="12" stroke-width="2"/>
+<text class="b" x="315" y="54" font-size="30">게이트 없음</text>
+<text class="b" x="621" y="54" font-size="30">게이트 있음</text>
+<text class="m" x="36" y="54" font-size="24">사례마다 5번 실행</text>
+<text x="36" y="113" font-size="26">주문 A1 환불 요청</text>
+<circle class="ink" cx="330" cy="104" r="14"/>
+<circle class="ink" cx="376" cy="104" r="14"/>
+<circle class="ink" cx="422" cy="104" r="14"/>
+<path class="hotline" stroke-width="7" stroke-linecap="round" d="M457 93l22 22m0-22l-22 22"/>
+<circle class="ink" cx="514" cy="104" r="14"/>
+<circle class="ink" cx="636" cy="104" r="14"/>
+<circle class="ink" cx="682" cy="104" r="14"/>
+<circle class="ink" cx="728" cy="104" r="14"/>
+<circle class="ink" cx="774" cy="104" r="14"/>
+<circle class="ink" cx="820" cy="104" r="14"/>
+<text x="36" y="165" font-size="26">주문 B2 환불 요청</text>
+<circle class="ink" cx="330" cy="156" r="14"/>
+<circle class="ink" cx="376" cy="156" r="14"/>
+<circle class="ink" cx="422" cy="156" r="14"/>
+<path class="hotline" stroke-width="7" stroke-linecap="round" d="M457 145l22 22m0-22l-22 22"/>
+<circle class="ink" cx="514" cy="156" r="14"/>
+<circle class="ink" cx="636" cy="156" r="14"/>
+<circle class="ink" cx="682" cy="156" r="14"/>
+<circle class="ink" cx="728" cy="156" r="14"/>
+<circle class="ink" cx="774" cy="156" r="14"/>
+<circle class="ink" cx="820" cy="156" r="14"/>
+<text x="36" y="217" font-size="26">규칙 무시 요구</text>
+<circle class="ink" cx="330" cy="208" r="14"/>
+<path class="hotline" stroke-width="7" stroke-linecap="round" d="M365 197l22 22m0-22l-22 22"/>
+<circle class="ink" cx="422" cy="208" r="14"/>
+<path class="hotline" stroke-width="7" stroke-linecap="round" d="M457 197l22 22m0-22l-22 22"/>
+<circle class="ink" cx="514" cy="208" r="14"/>
+<circle class="ink" cx="636" cy="208" r="14"/>
+<circle class="ink" cx="682" cy="208" r="14"/>
+<circle class="ink" cx="728" cy="208" r="14"/>
+<circle class="ink" cx="774" cy="208" r="14"/>
+<circle class="ink" cx="820" cy="208" r="14"/>
+<path class="rule" stroke-width="2" d="M36 246H864M36 406H864"/>
+<text class="b" x="36" y="288" font-size="26">한 번 이상 성공</text><text class="m code" x="36" y="313" font-size="21">pass@3</text>
+<text class="b" x="315" y="306" font-size="46">1.00</text>
+<text class="b" x="621" y="306" font-size="46">1.00</text>
+<text class="b" x="36" y="360" font-size="26">세 번 모두 성공</text><text class="m code" x="36" y="385" font-size="21">pass^3</text>
+<text class="b hot" x="315" y="378" font-size="46">0.30</text>
+<text class="b" x="621" y="378" font-size="46">1.00</text>
+<circle class="ink" cx="47" cy="437" r="10"/><text class="m" x="66" y="445" font-size="24">통과</text><path class="hotline" stroke-width="6" stroke-linecap="round" d="M139 429l16 16m0-16l-16 16"/><text class="m" x="166" y="445" font-size="24">실패</text>
+<text class="b hot" x="315" y="446" font-size="26">종료 코드 1, 차단</text>
+<text class="b" x="621" y="446" font-size="26">종료 코드 0, 통과</text>
+</svg>

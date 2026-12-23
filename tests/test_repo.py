@@ -76,7 +76,8 @@ class Documents(unittest.TestCase):
 
     def test_relative_links_exist(self):
         for path in [*ROOT.glob("*.md"), *TEMPLATES, *SKILLS]:
-            for link in re.findall(r"\]\(([^)#]+)[^)]*\)", path.read_text(encoding="utf-8")):
+            text = path.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)#]+)[^)]*\)", text) + re.findall(r'<img src="([^"]+)"', text):
                 if "://" not in link:
                     self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
 

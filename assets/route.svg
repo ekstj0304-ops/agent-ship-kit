@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img" aria-labelledby="t d">
+<title id="t">에이전트 개발 단계마다 쓰는 스킬과 남는 결과</title>
+<desc id="d">만들기 전에는 진단, 만드는 중에는 평가, 권한을 주기 전에는 안전, 출시 직전에는 세 스킬 모두, 출시 뒤에는 평가를 쓰고 새 실패를 사례에 추가해 다시 평가한다.</desc>
+<style>
+text{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191d}
+.b{font-weight:700}.m{fill:#5b5d61}.code{font-family:ui-monospace,Consolas,Menlo,monospace}.mid{text-anchor:middle}.end{text-anchor:end}
+.paper{fill:#fbf8f1}.ink{fill:#17191d}.hot{fill:#cf4310}.on{fill:#fbf8f1}
+.line{fill:none;stroke:#17191d}.hotline{fill:none;stroke:#cf4310}.rule{fill:none;stroke:#d8d2c4}
+@media (prefers-color-scheme:dark){
+text{fill:#f1ece0}.m{fill:#aaa698}
+.paper{fill:#1a1c20}.ink{fill:#f1ece0}.hot{fill:#ff8450}.on{fill:#1a1c20}
+.line{stroke:#f1ece0}.hotline{stroke:#ff8450}.rule{stroke:#3a3d43}
+}
+</style>
+<rect class="paper" x="2" y="2" width="896" height="286" rx="12"/>
+<rect class="rule" x="2" y="2" width="896" height="286" rx="12" stroke-width="2"/>
+<path class="hotline" stroke-width="4" d="M798 74V50a14 14 0 0 0-14-14H290a14 14 0 0 0-14 14V66"/>
+<path class="hot" d="M265 62h22l-11 16z"/>
+<rect class="paper" x="347" y="18" width="380" height="36"/>
+<text class="hot b mid" x="537" y="45" font-size="25">새 실패를 사례로 추가합니다</text>
+<path class="line" stroke-width="7" d="M102 146H798"/>
+<text class="b mid" x="102" y="112" font-size="28">만들기 전</text>
+<circle class="paper" cx="102" cy="146" r="13"/><circle class="line" cx="102" cy="146" r="13" stroke-width="6"/>
+<rect class="ink" x="63" y="178" width="78" height="40" rx="6"/><text class="on b mid" x="102" y="207" font-size="24">진단</text>
+<text class="m mid" x="102" y="254" font-size="24">설계 검토서</text>
+<text class="b mid" x="276" y="112" font-size="28">만드는 중</text>
+<circle class="paper" cx="276" cy="146" r="13"/><circle class="line" cx="276" cy="146" r="13" stroke-width="6"/>
+<rect class="ink" x="237" y="178" width="78" height="40" rx="6"/><text class="on b mid" x="276" y="207" font-size="24">평가</text>
+<text class="m mid" x="276" y="254" font-size="24">평가 보고서</text>
+<text class="b mid" x="450" y="112" font-size="28">권한 주기 전</text>
+<circle class="paper" cx="450" cy="146" r="13"/><circle class="line" cx="450" cy="146" r="13" stroke-width="6"/>
+<rect class="ink" x="411" y="178" width="78" height="40" rx="6"/><text class="on b mid" x="450" y="207" font-size="24">안전</text>
+<text class="m mid" x="450" y="254" font-size="24">도구 통제표</text>
+<text class="b mid" x="624" y="112" font-size="28">출시 직전</text>
+<circle class="paper" cx="624" cy="146" r="13"/><circle class="line" cx="624" cy="146" r="13" stroke-width="6"/>
+<rect class="ink" x="544" y="178" width="160" height="40" rx="6"/><text class="on b mid" x="624" y="207" font-size="24">세 스킬 모두</text>
+<text class="m mid" x="624" y="254" font-size="24">출시 점검표</text>
+<text class="b mid" x="798" y="112" font-size="28">출시 뒤</text>
+<circle class="paper" cx="798" cy="146" r="13"/><circle class="line" cx="798" cy="146" r="13" stroke-width="6"/>
+<rect class="ink" x="759" y="178" width="78" height="40" rx="6"/><text class="on b mid" x="798" y="207" font-size="24">평가</text>
+<text class="m mid" x="798" y="254" font-size="24">늘어난 사례</text>
+</svg>
