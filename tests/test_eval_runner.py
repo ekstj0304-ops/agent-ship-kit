@@ -1,10 +1,12 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNNER = ROOT / "skills" / "agent-eval" / "scripts" / "eval_runner.py"
@@ -100,7 +102,11 @@ class CommandLine(unittest.TestCase):
         done, report = self.run_eval({"a": ["good"]}, out="new/deep/run1.json")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertTrue(report["passed"])
-        self.assertEqual(self.run_eval({"a": ["mark"]}, out="cases.jsonl/run1.json")[0].returncode, 2)
+        (self.dir / "보고서").touch()
+        with mock.patch.dict(os.environ, PYTHONIOENCODING="cp949"):
+            done, _ = self.run_eval({"a": ["mark"]}, out="보고서/run1.json")
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("보고서", done.stderr)
         self.assertFalse((self.dir / "ran.txt").exists(), "attempts were spent on a report that cannot be saved")
 
     def test_timeout_kills_the_whole_tree(self):
