@@ -1,0 +1,12 @@
+{
+  "name": "agent-ship-kit",
+  "owner": { "name": "ekstj0304-ops", "url": "https://github.com/ekstj0304-ops" },
+  "description": "Stanford CS329Z(Engineering AI Agents)의 원칙을 실무 에이전트에 바로 적용하는 비공식 스킬·실행기 킷",
+  "plugins": [
+    {
+      "name": "agent-ship-kit",
+      "source": "./",
+      "description": "에이전트의 구조 진단, 반복 평가, 안전 점검 스킬 3개와 표준 라이브러리만 쓰는 실행기 2개, 실무 양식 3개"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-ship-kit",
+  "version": "0.2.0",
+  "description": "Stanford CS329Z(Engineering AI Agents)의 원칙을 실무 에이전트에 바로 적용하는 비공식 스킬·실행기 킷: 구조 진단, 반복 평가, 안전 점검",
+  "author": { "name": "ekstj0304-ops", "url": "https://github.com/ekstj0304-ops" },
+  "homepage": "https://github.com/ekstj0304-ops/agent-ship-kit",
+  "repository": "https://github.com/ekstj0304-ops/agent-ship-kit",
+  "license": "MIT",
+  "keywords": ["cs329z", "agent", "evaluation", "llm-judge", "safety", "threat-model", "korean"]
+}
